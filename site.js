@@ -1,0 +1,119 @@
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
+const deck={1:'Joseph Smith',18:'Emma Smith',21:'Eliza R. Snow',22:'Helen Marr Kimball',31:'Butch Cassidy',39:'Lucifer',41:'Seer Stone',42:'Urim & Thummim',45:'Egyptian Papyri',46:'Tar & Feathers',50:'Temple Recommend',52:'Faith Crisis',54:'Angry Mob',55:'Extermination Order',57:'Testimony Meeting',60:'General Conference'}
+const fanIds=[22,41,54,1,45,39,60],groups=[[18,21,31],[46,42,50],[57,52,55]]
+const dialog=$('#viewer')
+let category=0,offset=0,selected=0,series=fanIds,hand=[39,54,1]
+function card(i,list){
+ const b=document.createElement('button')
+ b.className='card'; b.setAttribute('aria-label','Inspect '+deck[i])
+ b.innerHTML='<img src="assets/'+i+'.webp" alt="'+deck[i]+'">'
+ b.onclick=()=>{series=list;selected=list.indexOf(i);show();dialog.showModal()}
+ return b
+}
+function show(){let i=series[selected];$('dialog img').src='assets/'+i+'.webp';$('dialog img').alt=deck[i]+' prototype card';$('dialog span').textContent=deck[i]}
+$('#close').onclick=()=>dialog.close()
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+function deal(){ $('#fan').replaceChildren(...hand.map(i=>card(i,hand)));$('#announcement').textContent=hand.map(i=>deck[i]).join(', ') }
+deal()
+$('#shuffleBtn').onclick=()=>{
+ const pool=fanIds.filter(i=>!hand.includes(i))
+ hand=[0,1,2].map(()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0]);deal()
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)all('#fan button').forEach((b,i)=>b.animate([{transform:'translate(0, 8%) rotate(6deg)',opacity:.55},{}],{duration:420+i*60,easing:'ease-out'}))
+}
+const filtered=()=>groups[category]
+function render(){
+ let list=filtered(),n=Math.min(list.length,innerWidth<640?2:innerWidth<980?3:5)
+ $('#cards').replaceChildren(...Array.from({length:n},(_,j)=>card(list[(offset+j)%list.length],list)))
+ $('#categoryText').textContent=[
+  'Some of these people might be your ancestors. A few were married to multiple of your ancestors.',
+  'Remember the lesson where a kid dressed up in the armor of God? Think of these as the cardboard helmet and tinfoil breastplate for your Followers.',
+  'One minute you have nine Followers. The next, someone calls a Testimony Meeting. This is how a perfectly good congregation falls apart in one turn.'
+ ][category]
+ $('#count').textContent=list.length+' prototype cards · Select a card to enlarge'
+ all('.carousel .circle').forEach(b=>b.style.visibility=n===list.length?'hidden':'')
+}
+function move(d){if(dialog.open){selected=(selected+d+series.length)%series.length;show()}else{offset=(offset+d+filtered().length)%filtered().length;render()}}
+all('.prev').forEach(b=>b.onclick=()=>move(-1));all('.next').forEach(b=>b.onclick=()=>move(1))
+dialog.onkeydown=e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}
+all('.filters button').forEach((b,i)=>b.onclick=()=>{category=i;offset=0;all('.filters button').forEach(el=>el.setAttribute('aria-pressed',el===b));render()})
+const art=[['lucifer','Lucifer - Work in Progress'],['conference','General Conference · Study'],['stone','Seer Stone - Work in Progress']]
+let slide=0
+function illustrate(d){slide=(slide+d+3)%3;const [file,label]=art[slide];$('#painting').src='assets/'+file+'.webp';$('#painting').alt=label+' by Igzell';$('#credit').textContent=label}
+$('#artPrev').onclick=()=>illustrate(-1);$('#artNext').onclick=()=>illustrate(1)
+$('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
+$('nav').onclick=()=>{$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}
+function updateClock(){
+ const now=new Date(), d=Math.round((Date.UTC(2027,3,6)-Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/86400000)
+ $('#clock').textContent=d>0?d+' day'+(d===1?'':'s')+' until launch':d===0?'Launch day':'April 6, 2027'
+}
+updateClock();setInterval(updateClock,60000)
+$('#signup').onsubmit=e=>{e.preventDefault();$('#email').value='';$('#status').textContent='Preview complete. No address was saved. Use the calendar link for a real reminder.'}
+let seed=43
+function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
+let rays=''
+for(let i=0;i<90;i++){
+ let r=237+random()*79+(i%5===0?31:0)
+ rays+='<path transform="rotate('+i*4+')" d="M-1 150L0 '+r+' 1 150Z" fill="#edc27d" opacity="'+(.22+random()*.46)+'"/>'
+}
+for(let r of [244,249,284])rays+='<circle r="'+r+'" fill="none" stroke="#ebc682" opacity=".4" stroke-width=".8" '+(r===284?'stroke-dasharray="2 6"':'')+'/>'
+$('#halo svg').innerHTML=rays
+// Slightly stagger the softer rays so they don't all align at once.
+$('#counterHalo svg').innerHTML=Array.from({length:43},(_,i)=>{
+ const angle=(i+.5)*360/43 + (random()-.5)*1.6
+ const length=254+random()*75
+ return '<path transform="rotate('+angle+')" d="M-1.6 150L0 '+length+' 1.6 150Z" fill="#ffda92" opacity="'+(.18+random()*.22)+'"/>'
+}).join('')
+// The fixed anchor, diagonal angle and animated scale each have their own coordinate space.
+const points=[[-240,-207,17],[219,-220,12],[308,-46,14],[-301,84,10],[236,240,15],[-148,-241,8],[-224,241,11],[290,138,7]]
+const spark='M0 -1 C.09 -.21 .18 -.09 1 0 C.18 .09 .09 .21 0 1 C-.09 .21 -.18 .09 -1 0 C-.18 -.09 -.09 -.21 0 -1Z'
+function flicker(duration,delay){
+ return '<path d="'+spark+'" style="animation-duration:'+duration+'s;animation-delay:-'+delay+'s"/>'
+}
+$('#sparkles').innerHTML=points.map(([x,y,r],i)=>{
+ const main=flicker(1.6+i*.15,.7+i*.63)
+ const extra='<g transform="rotate(45) scale(.74)">'+flicker(1.13+i*.11,1+i*.25)+'</g>'
+ return '<g transform="translate('+x+' '+y+') scale('+r+')" fill="#f5d99a">'+extra+main+'</g>'
+}).join('')
+const pine=new Image()
+pine.onload=landscape
+pine.src='assets/pine.png'
+function landscape(){
+ const w=$('#land').offsetWidth,h=$('#land').offsetHeight
+ function layer(id){
+  const c=$(id);c.width=w*2;c.height=h*2
+  const ctx=c.getContext('2d');ctx.scale(2,2);return ctx
+ }
+ const sky=layer('#sky'),ctx=layer('#land')
+ seed=194
+ for(let i=0;i<w*h/2400;i++){
+  const x=w*random(),y=h*random()
+  sky.fillStyle='rgba(250,222,167,'+(random()*.55+.08)+')'
+  sky.beginPath();sky.arc(x,y,random()*1.2,0,7);sky.fill()
+ }
+ const scale=Math.min(1,w/960+.35)
+ const edge=t=>Math.pow(Math.abs(t-.49)*2,2)
+ for(let j=0;j<2;j++){
+  let drift=0
+  const ridge=[]
+  ctx.fillStyle=['#385660','#0b212a'][j]
+  ctx.beginPath();ctx.moveTo(0,h)
+  for(let x=0;x<=w;x++){
+   const t=x/w
+   drift=drift*.968+(random()-.5)*1.8
+   const y=h-scale*((j?17:58)+edge(t)*(j?49:90)+Math.sin(t*18+j*3)*10+Math.sin(t*45+j)*5+drift)
+   ctx.lineTo(x,y);ridge.push(y)
+  }
+  ctx.lineTo(w,h);ctx.fill()
+  if(pine.naturalWidth){
+   const tint=document.createElement('canvas');tint.width=220;tint.height=330
+   const brush=tint.getContext('2d');brush.drawImage(pine,0,0,220,330)
+   brush.globalCompositeOperation='source-in';brush.fillStyle=ctx.fillStyle;brush.fillRect(0,0,220,330)
+   for(let x=0;x<w;x+=3+Math.floor(random()*7)){
+    const size=scale*(j?1:.48)*(14+random()**2*95)*(.2+edge(x/w))
+    ctx.drawImage(tint,x-size/3,ridge[x]-.83*size,size*2/3,size)
+   }
+  }
+ }
+}
+function resize(){render();landscape()}
+resize();addEventListener('resize',resize);document.fonts.ready.then(landscape)

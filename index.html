@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mormon Shuffle — A satirical card game for 2–4 players</title>
+<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="star" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0 23 15 32 8 25 17 40 20 25 23 32 32 23 25 20 40 17 25 8 32 15 23 0 20 15 17 8 8 17 15Z"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M3 18h18l-2.5-4V9a6.5 6.5 0 0 0-13 0v5zM10 21q2 2 4 0M12 1v2"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 5h3C11 5 13 19 19 19h3m-4-4 4 4-4 4M2 19h3q3 0 5-4m4-6q2-4 5-4h3m-4-4 4 4-4 4"/></symbol></defs></svg>
+<main>
+<div class="night" id="home">
+<canvas id="sky" aria-hidden="true"></canvas><canvas id="land" aria-hidden="true"></canvas>
+<header class="wrap">
+<a class="brand" href="#home"><i></i>Mormon Shuffle</a>
+<button id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
+<nav id="nav"><a href="#game">The Game</a><a href="#deck">The Deck</a><a href="#rules">How to Play</a><a href="#art">The Artist</a><a href="#creator">The Creator</a></nav>
+<div class="social"><a class="follow" href="https://www.instagram.com/mormonshuffle/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r=".6"/></svg><span>Instagram</span></a><a class="follow" aria-label="Facebook" href="https://www.facebook.com/mormonshuffle/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0a12 12 0 0 0-2 23.83v-8.4H7V12h3V9.4C10 6.3 11.8 4.6 14.6 4.6l2.6.2v3h-1.7c-1.5 0-2 .94-2 1.9V12H17l-.55 3.43H13.5v8.48A12 12 0 0 0 12 0"/></svg><span>Facebook</span></a></div>
+</header>
+<div class="hero wrap">
+<div class="intro">
+<div class="kicker"><svg><use href="#star"/></svg> Kickstarter launches April 6, 2027</div>
+<h1>Mormon<br><span>Shuffle</span></h1>
+<div class="orn"><svg><use href="#star"/></svg></div>
+<p class="tag">A card game of saints, sinners<br> &amp; suspicious origins.</p>
+<p class="pitch">Build a following, steal converts, and start your own religion.</p>
+<div class="actions"><a class="cta" href="#launch"><svg class="icon"><use href="#bell"/></svg>Remind me at launch</a><a class="read" href="#rules">How to play <span>↓</span></a></div>
+</div>
+<div class="stage">
+<div id="rays" aria-hidden="true"><div id="counterHalo"><svg viewBox="-350 -350 700 700"></svg></div><div id="halo"><svg viewBox="-350 -350 700 700"></svg></div><svg id="sparkles" viewBox="-350 -350 700 700"></svg></div>
+<div id="fan"></div>
+<button id="shuffleBtn"><svg class="icon"><use href="#shuffle"/></svg>Shuffle cards</button>
+<span id="announcement" class="sr" aria-live="polite"></span>
+</div></div></div>
+<section id="game" class="wrap section">
+<div class="eyebrow">Welcome, brothers and sisters</div>
+<h2>Good morning, visitors<br>from the internet.</h2>
+<p>Mormon Shuffle is a satirical card game for 2–4 players. Recruit prophets, pioneers, and a few historical figures the lesson manual didn’t mention. Steal your neighbor’s converts (and occasionally their wives). Survive the angry mob.</p>
+<p class="punch">First to ten Followers wins. Starting your own religion is optional.</p>
+</section>
+<section id="types"><div class="wrap section">
+<div class="eyebrow">I’d like to bear my testimony</div><h2>I know this game is true.</h2>
+<p>We took the people, relics, and events of early Mormon history and dealt them into your hand. You don’t need to know the history to play, but if you do, you’ll catch a lot more of the jokes.</p>
+<div class="types">
+<article><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="11" r="8"/><path d="M6 36l2-11q1-6 10-6h12q9 0 10 6l2 11h-6l-3-9v17H15V27l-3 9Z"/></svg><h3>Followers</h3><p>Build your congregation one convert at a time. Bring Emma Smith into the fold or give Butch Cassidy a seat on the front pew.</p></article>
+<article><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6h28l-3 6q5 10-6 20l-1 8 5 3H15l5-3-1-8Q8 22 13 12Z"/><path fill="none" stroke="currentColor" stroke-width="3" d="M14 12Q-5 6 12 24l8 5M34 12q19-6 2 12l-8 5"/></svg><h3>Artifacts</h3><p>Attach one to a Follower for protection, a bonus, or a little extra power. A Seer Stone can make quite a difference.</p></article>
+<article><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="38" r="6"/><circle cx="24" cy="8" r="4"/><path d="M5 37q6-6 6-14c0-20 26-20 26 0q0 8 6 14Z"/></svg><h3>Events</h3><p>Send a missionary out or bring an angry mob in. Events take effect once, then go straight to Outer Darkness.</p></article>
+</div></div></section>
+<section id="deck" class="wrap section">
+<div class="eyebrow">The prototype</div><h2>Meet the deck</h2>
+<p>Take a look at a few cards from the playtest deck. The artwork and abilities are still in progress.</p>
+<div class="filters" role="group" aria-label="Card type"><button aria-pressed="true">Followers</button><button aria-pressed="false">Artifacts</button><button aria-pressed="false">Events</button></div>
+<p id="categoryText" aria-live="polite"></p><div class="carousel"><button class="prev circle" aria-label="Previous cards">←</button><div id="cards"></div><button class="next circle" aria-label="Next cards">→</button></div>
+<div class="caption" id="count" aria-live="polite"></div>
+</section>
+<section id="rules"><div class="wrap split">
+<div><div class="eyebrow">Gospel principles</div><h2>How to play</h2><p>2–4 players. First to ten Followers wins.</p>
+<p class="aside">“The draw pile is the Lone and Dreary World and the discard pile is Outer Darkness.”</p></div>
+<ol><li><h3>Deal five cards each</h3>Shuffle first. The youngest player goes first. Or the senior priesthood holder. That’s up to you.</li>
+<li><h3>Draw one card</h3>Take the top card of the draw pile at the beginning of your turn.</li>
+<li><h3>Play as many cards as you like</h3>Recruit Followers, attach Artifacts, and play Events. It may be in your best interest to save a few for later.</li>
+<li><h3>Read the fine print</h3>Resolve each ability as the card enters play. “When played” happens once. “Constant” stays active while the card is in play.</li>
+<li><h3>Gather your flock</h3>Reach ten Followers to win. Make it eight for a shorter game or fifteen for a longer one.</li></ol></div></section>
+<aside class="trial"><div class="wrap section"><div class="eyebrow">A trial of faith</div>
+<blockquote>“I had nine Followers. Nine! One away from my own religion. Then Brother Nielsen played Brigham Young, converted my best Follower, and sent another to Outer Darkness. Sister Nielsen played Fast Sunday, so I couldn’t even draw. Porter Rockwell picked off another, and then the Angry Mob showed up. I’m down to five.”</blockquote>
+<cite>— A playtester, probably</cite></div></aside>
+<section id="art" class="wrap split section">
+<figure><img id="painting" src="assets/lucifer.webp" alt="Lucifer by Igzell"><figcaption><span id="credit">Lucifer - Work in Progress</span><span><button class="circle" id="artPrev" aria-label="Previous illustration">←</button> <button class="circle" id="artNext" aria-label="Next illustration">→</button></span></figcaption></figure>
+<div><div class="eyebrow">Behind the cards</div><h2>Illustrated by Igzell</h2><p>Meet the artist bringing prophets, pioneers, and the occasional fallen angel to the table.</p><p>Igzell is an illustrator and graphic designer based in Mexico. In more than 16 years as an artist, she’s worked with DC Comics and Volkswagen, illustrated children’s books, and painted cover art for indie games. As the deck takes shape, her illustrations will replace the historical placeholders on the prototype cards.</p><p>Igzell draws and paints the illustrations by hand, without generative AI.</p><a class="read" href="https://igzell.com/" target="_blank" rel="noopener">Explore Igzell’s work ↗</a></div></section>
+<section id="creator"><div class="wrap split">
+<div class="memoir"><div class="eyebrow">Jason Cooper · Game designer</div>
+<h2>A returned missionary’s testimony</h2>
+<p>I grew up in Logan, Utah, in a tight-knit Mormon community where everyone felt like extended family. The entire neighborhood was my playground. I loved being a kid there.</p>
+<p>I served my mission in Tijuana, Mexico. I learned to work hard, speak Spanish, and love the people and culture of northern Mexico. Now I’m making a game with an artist from Mexico. Some things come full circle.</p>
+<p>After college I landed my dream job as a Disney Imagineer. I worked on Shanghai Disneyland and learned a lot about telling stories through design. These days I design museum exhibits in Dallas.</p>
+<p>Somewhere along the way, I stopped believing a lot of what I’d been taught. But I still love the stories I grew up with, from Joseph Smith and the early days of the church to the trek west.</p>
+<p>Mormon Shuffle is my way of keeping the parts I love and laughing at the parts I no longer believe. I’m guessing a few of you know the feeling.</p>
+<p class="signed">— Jason Cooper</p></div>
+<div class="album">
+<figure><img src="assets/mission.webp" alt="Jason in a white shirt and tie overlooking the hills of Ensenada"><figcaption>On my mission in Mexico</figcaption></figure>
+<figure><img src="assets/imagineer.webp" alt="Jason wearing a hard hat on a construction site"><figcaption>Imagineering</figcaption></figure>
+<figure><img src="assets/jason.webp" alt="Jason and a companion at a fountain"><figcaption>A day off</figcaption></figure>
+</div></div></section>
+<section id="history" class="wrap section"><div class="eyebrow">A note on the history</div><h2>For those who read<br>all the footnotes</h2>
+<p>Every ward has one. They’ve read <em>Rough Stone Rolling</em> multiple times and they always bring it up in Gospel Doctrine whether you want to hear about it or not.</p>
+<p>The Kinderhook Plates are real. The Egyptian papyri are real. Porter Rockwell’s hair is <em>extremely</em> real. The card abilities are where we took some liberties.</p>
+<p>If a card makes you curious, look it up. That’s half the fun.</p>
+<p class="disclaimer">Mormon Shuffle is an independent satire. It is not affiliated with, endorsed by, or connected to The Church of Jesus Christ of Latter-day Saints or any other church in the Latter Day Saint movement.</p></section>
+<section id="closing" class="wrap section"><div class="eyebrow">Closing testimony</div>
+<h2>I know this game is fun.</h2>
+<p>I know it because I’ve watched grown adults keel over crying from laughing about Lucifer joining their religion, sending Adam to Outer Darkness, and fighting over who can convert Porter Rockwell.</p>
+<p class="punch">Please stack the chairs on your way out.</p></section>
+<section id="launch"><div class="wrap section"><div class="eyebrow">Kickstarter · April 6, 2027</div><h2>Save the date</h2>
+<p id="clock"></p>
+<form id="signup"><label for="email">Get an email when Mormon Shuffle launches.</label><div><input type="email" autocomplete="email" placeholder="Your email address" id="email" required><button class="cta">Notify me</button></div>
+<small role="status" id="status">Preview only · This form doesn’t collect email addresses.</small></form>
+<a href="launch.ics" download class="read">Add to calendar ↓</a></div></section>
+</main>
+<footer class="wrap"><a class="brand" href="#home">Mormon Shuffle</a><small>© Designwick Studios</small><a href="mailto:social@mormonshuffle.com">Email</a><a href="https://www.facebook.com/mormonshuffle/">Facebook ↗</a><a href="https://www.instagram.com/mormonshuffle/">Instagram ↗</a></footer>
+<dialog id="viewer" aria-label="Card detail"><button id="close" aria-label="Close card">×</button><img alt=""><div><button class="prev circle" aria-label="Previous card">←</button><span></span><button class="next circle" aria-label="Next card">→</button></div></dialog>
+</body></html>
+
+
