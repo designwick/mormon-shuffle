@@ -47,7 +47,23 @@ function updateClock(){
  $('#clock').textContent=d>0?d+' day'+(d===1?'':'s')+' until launch':d===0?'Launch day':'April 6, 2027'
 }
 updateClock();setInterval(updateClock,60000)
-$('#signup').onsubmit=e=>{e.preventDefault();$('#email').value='';$('#status').textContent='Preview complete. No address was saved. Use the calendar link for a real reminder.'}
+// Keep local review copies offline and leave the hosted link available if Kit is blocked.
+if (location.protocol === 'https:' || location.hostname === 'localhost') {
+ const slot = $('#kit-form')
+ const observer = new MutationObserver(() => {
+  if (!slot.querySelector('form input[type=email]')) return
+  $('#signup-link').hidden = true
+  observer.disconnect()
+ })
+ observer.observe(slot, {childList:true, subtree:true})
+ const embed = document.createElement('script')
+ embed.async = true
+ embed.dataset.uid = 'ff62c13e31'
+ embed.src = 'https://mormon-shuffle.kit.com/ff62c13e31/index.js'
+ slot.append(embed)
+} else if (location.protocol === 'file:') {
+ $('#signup-link').replaceWith('Preview only · Signup is available on the live website.')
+}
 let seed=43
 function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
 let rays=''

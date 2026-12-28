@@ -35,3 +35,6 @@
 !/assets/mission.webp
 !/assets/stone.webp
 !/CNAME
+!/confirmed/
+/confirmed/*
+!/confirmed/index.html
