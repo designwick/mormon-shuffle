@@ -7,7 +7,16 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;background:url(
 header,nav,.brand,.follow,.cta,.actions,.kicker,.orn,#shuffleBtn,footer,.filters,.carousel,figcaption,dialog div{display:flex;align-items:center}
 header{height:92px;justify-content:space-between;border-bottom:1px solid #d8bb814d;z-index:3}
 .brand{font:600 21px/1 Cinzel,serif;letter-spacing:.5px;gap:10px}
-.brand i{display:block;width:61px;height:37px;background:center/contain no-repeat url(assets/logo-icon.png)}
+/* Keep the PNG transparent. Clip its old baseline and draw the profile swoosh separately. */
+.brand i{display:grid;align-items:center;width:61px;height:37px;flex:none}
+.brand i::before,.brand i::after{content:"";grid-area:1/1;width:100%;aspect-ratio:1308/740}
+.brand i::before{
+ background:url(assets/logo-icon.png) center top/100% auto no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1308 740'%3E%3Cpath d='M0 0H1308V720Q654 518 0 720Z'/%3E%3C/svg%3E") center/100% 100% no-repeat
+}
+.brand i::after{
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1308 740'%3E%3Cpath fill='%23aa853c' d='M146 740Q654 580 1162 740Q654 615 146 740Z'/%3E%3C/svg%3E") center/contain no-repeat
+}
 nav{gap:clamp(24px,3vw,54px)}nav a,.follow,.read,.cta,#menu,#shuffleBtn,footer a:not(.brand){font:600 14px/1.3 Arial,sans-serif}
 .follow{gap:9px;border:1px solid #d8bb8170;border-radius:6px;padding:12px 17px;color:#f2d393}.follow svg{width:17px}#menu{display:none}
 .hero{display:grid;grid-template-columns:46% 54%;align-items:center;padding:clamp(62px,6vw,100px) 0 clamp(84px,8vw,132px)}
