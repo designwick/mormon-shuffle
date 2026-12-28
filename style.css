@@ -40,6 +40,11 @@ figure img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;outline:1p
 #signup .formkit-submit{flex:1 0 120px;margin:0;background:var(--gold)!important;color:var(--navy)!important;font:bold 15px Arial;border-radius:5px!important}
 #signup .formkit-submit span{padding:15px}
 #signup .formkit-alert{font:16px/1.5 Arial}
+#signup .formkit-alert-success{
+ background:#142d37!important;color:#f7f1e4!important;border:1px solid #edc37a!important;
+ padding:16px 22px;border-radius:7px;font:19px/1.4 Minion,Georgia,serif;
+ text-wrap:balance;text-align:center;box-shadow:0 6px 20px #081c252b
+}
 #signup .formkit-powered-by-convertkit-container{filter:brightness(0) invert(1)}
 #signup a[hidden]{display:none}footer{gap:24px;padding:38px 0;flex-wrap:wrap}footer small{margin-right:auto}
 dialog{padding:0;background:none;color:white;border:0;overflow:visible;width:min(75vw,41vh,450px)}dialog::backdrop{background:#061722eb}dialog .circle{border-color:#fff}dialog div{margin-top:25px}#close{position:absolute;top:-16px;right:-29px;font:30px/40px Arial;width:40px;border-radius:50%;background:#173441;border:1px solid white}
