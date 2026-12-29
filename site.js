@@ -5,7 +5,7 @@ const groups=[[18,21,31],[46,42,45],[54,52]]
 const fanIds=[18,54,1,21,31,42,45,46,52]
 const cardSource=i=>'assets/restoration-'+i+'.png'
 const dialog=$('#viewer')
-let category=0,offset=0,selected=0,series=fanIds,hand=[18,54,1]
+let category=0,offset=0,selected=0,series=fanIds,hand=[45,54,1]
 function card(i,list){
  const b=document.createElement('button')
  b.className='card'; b.setAttribute('aria-label','Inspect '+deck[i])
@@ -24,8 +24,12 @@ dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 function deal(announce=false){ $('#fan').replaceChildren(...hand.map(i=>card(i,hand)));if(announce)$('#announcement').textContent=hand.map(i=>deck[i]).join(', ') }
 deal()
 function shuffle(manual=false){
- const pool=fanIds.filter(i=>!hand.includes(i))
- hand=[0,1,2].map(()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0]);deal(manual)
+ // Fan order is left, right, center. Keep one of each type.
+ hand=[groups[1],groups[2],[1,...groups[0]]].map((slot,index)=>{
+  const choices=slot.filter(id=>id!==hand[index])
+  return choices[Math.floor(Math.random()*choices.length)]
+ })
+ deal(manual)
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)all('#fan button').forEach((b,i)=>b.animate([{transform:'translate(0, 8%) rotate(6deg)',opacity:.55},{}],{duration:420+i*60,easing:'ease-out'}))
 }
 const filtered=()=>groups[category]

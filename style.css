@@ -127,3 +127,7 @@ blockquote{font:italic clamp(21px,2vw,30px)/1.4 Minion,Georgia,serif;margin:22px
 @media(max-width:800px){nav.open{flex-wrap:wrap;gap:20px}#creator .split{padding-block:54px}.types{grid-template-columns:1fr;gap:20px;max-width:420px;margin-top:28px}.types article+article{border-left:none;padding-top:20px;border-top:1px solid #c3af8a}.types svg{width:50px;height:50px}.album{max-width:360px}.album figcaption{font-size:14px}.album figure{padding:6px}.memoir{font-size:18px}.memoir h2{font-size:clamp(26px,7vw,39px)}.punch{font-size:21px!important}.trial .section{padding-block:45px}.memoir .eyebrow{font-size:10px;letter-spacing:1px}}
 @media(max-width:380px){.brand{font-size:13px}.album figcaption{font-size:12px}}
 
+
+#prototype-note{position:absolute;top:106%;width:100%;text-align:center;color:#ffdfa1;font:600 14px/1.5 Arial,sans-serif;text-shadow:0 1px 4px #081c26;pointer-events:none}
+@media(max-width:1030px){#prototype-note{top:114%}.hero{padding-bottom:112px}}
+@media(max-width:800px){#prototype-note{top:116%;font-size:13px}.hero{padding-bottom:52px}.hero .actions{margin-top:100px}}
