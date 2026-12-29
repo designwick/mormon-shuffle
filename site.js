@@ -66,7 +66,7 @@ async function illustrate(d){
  $('#credit').textContent=label
  if(motion.matches){current.remove();return}
  const animation=current.animate(
-  [{transform:'translateX(0)'},{transform:'translateX(100%)'}],
+  [{transform:'translateX(0)'},{transform:'translateX(-100%)'}],
   {duration:850,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'}
  )
  animation.onfinish=()=>current.remove()
