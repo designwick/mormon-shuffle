@@ -1,16 +1,24 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
-const deck={1:'Joseph Smith',18:'Emma Smith',21:'Eliza R. Snow',22:'Helen Marr Kimball',31:'Butch Cassidy',39:'Lucifer',41:'Seer Stone',42:'Urim & Thummim',45:'Egyptian Papyri',46:'Tar & Feathers',50:'Temple Recommend',52:'Faith Crisis',54:'Angry Mob',55:'Extermination Order',57:'Testimony Meeting',60:'General Conference'}
-const fanIds=[22,41,54,1,45,39,60],groups=[[18,21,31],[46,42,50],[57,52,55]]
+// Only the reviewed subset of the Restoration Deck is public.
+const deck={1:'Joseph Smith',18:'Emma Smith',21:'Eliza R. Snow',31:'Butch Cassidy',42:'Urim & Thummim',45:'Egyptian Papyri',46:'Tar & Feathers',52:'Faith Crisis',54:'Angry Mob'}
+const groups=[[18,21,31],[46,42,45],[54,52]]
+const fanIds=[18,54,1,21,31,42,45,46,52]
+const cardSource=i=>'assets/restoration-'+i+'.png'
 const dialog=$('#viewer')
-let category=0,offset=0,selected=0,series=fanIds,hand=[39,54,1]
+let category=0,offset=0,selected=0,series=fanIds,hand=[18,54,1]
 function card(i,list){
  const b=document.createElement('button')
  b.className='card'; b.setAttribute('aria-label','Inspect '+deck[i])
- b.innerHTML='<img src="assets/'+i+'.webp" alt="'+deck[i]+'">'
+ const frame=document.createElement('span'), img=new Image()
+ frame.className='print-frame'
+ img.src=cardSource(i)
+ img.alt=deck[i]
+ frame.append(img)
+ b.append(frame)
  b.onclick=()=>{series=list;selected=list.indexOf(i);show();dialog.showModal()}
  return b
 }
-function show(){let i=series[selected];$('dialog img').src='assets/'+i+'.webp';$('dialog img').alt=deck[i]+' prototype card';$('dialog span').textContent=deck[i]}
+function show(){let i=series[selected];$('dialog img').src=cardSource(i);$('dialog img').alt=deck[i]+' prototype card';$('dialog span').textContent=deck[i]}
 $('#close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 function deal(){ $('#fan').replaceChildren(...hand.map(i=>card(i,hand)));$('#announcement').textContent=hand.map(i=>deck[i]).join(', ') }
@@ -23,11 +31,12 @@ $('#shuffleBtn').onclick=()=>{
 const filtered=()=>groups[category]
 function render(){
  let list=filtered(),n=Math.min(list.length,innerWidth<640?2:innerWidth<980?3:5)
+ $('#cards').style.setProperty('--columns',n)
  $('#cards').replaceChildren(...Array.from({length:n},(_,j)=>card(list[(offset+j)%list.length],list)))
  $('#categoryText').textContent=[
   'Some of these people might be your ancestors. A few were married to multiple of your ancestors.',
   'Remember the lesson where a kid dressed up in the armor of God? Think of these as the cardboard helmet and tinfoil breastplate for your Followers.',
-  'One minute you have nine Followers. The next, someone calls a Testimony Meeting. This is how a perfectly good congregation falls apart in one turn.'
+  'One minute you have nine Followers. The next, an Angry Mob shows up. This is how a perfectly good congregation falls apart in one turn.'
  ][category]
  $('#count').textContent=list.length+' prototype cards · Select a card to enlarge'
  all('.carousel .circle').forEach(b=>b.style.visibility=n===list.length?'hidden':'')
