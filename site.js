@@ -47,7 +47,30 @@ dialog.onkeydown=e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move
 all('.filters button').forEach((b,i)=>b.onclick=()=>{stopCards();category=i;offset=0;all('.filters button').forEach(el=>el.setAttribute('aria-pressed',el===b));render()})
 const art=[['lucifer','Lucifer - Work in Progress'],['conference','General Conference · Study'],['stone','Seer Stone - Work in Progress']]
 let slide=0
-function illustrate(d){slide=(slide+d+3)%3;const [file,label]=art[slide];$('#painting').src='assets/'+file+'.webp';$('#painting').alt=label+' by Igzell';$('#credit').textContent=label}
+let artRequest=0
+async function illustrate(d){
+ const request=++artRequest
+ slide=(slide+d+art.length)%art.length
+ const [file,label]=art[slide], next=new Image()
+ next.src='assets/'+file+'.webp'
+ next.alt=label+' by Igzell'
+ try{await next.decode()}catch{return}
+ if(request!==artRequest)return
+ const frame=$('.art-window'), current=$('#painting')
+ frame.querySelector('.outgoing')?.remove()
+ current.removeAttribute('id')
+ current.className='outgoing'
+ current.setAttribute('aria-hidden','true')
+ next.id='painting'
+ frame.prepend(next)
+ $('#credit').textContent=label
+ if(motion.matches){current.remove();return}
+ const animation=current.animate(
+  [{transform:'translateX(0)'},{transform:'translateX(100%)'}],
+  {duration:850,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'}
+ )
+ animation.onfinish=()=>current.remove()
+}
 // Each section gets a full interval when it comes into view. Manual browsing stops it.
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 function autoCycle(target,control,delay,advance){
@@ -70,7 +93,7 @@ function autoCycle(target,control,delay,advance){
  return stop
 }
 const stopCards=autoCycle('#fan','#autoCards',5000,()=>shuffle())
-const stopArt=autoCycle('#painting','#autoArt',5000,()=>illustrate(1))
+const stopArt=autoCycle('.art-window','#autoArt',5000,()=>illustrate(1))
 $('#fan').addEventListener('focusin',stopCards)
 $('#fan').addEventListener('pointerdown',stopCards)
 $('#shuffleBtn').onclick=()=>{stopCards();shuffle(true)}
