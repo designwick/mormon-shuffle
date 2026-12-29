@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mormon Shuffle — A satirical card game for 2–4 players</title>
-<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css?v=restoration"><script defer src="site.js?v=restoration"></script></head>
+<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css?v=rotation1"><script defer src="site.js?v=rotation1"></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="star" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0 23 15 32 8 25 17 40 20 25 23 32 32 23 25 20 40 17 25 8 32 15 23 0 20 15 17 8 8 17 15Z"/></symbol>
@@ -29,6 +29,7 @@
 <div id="rays" aria-hidden="true"><div id="counterHalo"><svg viewBox="-350 -350 700 700"></svg></div><div id="halo"><svg viewBox="-350 -350 700 700"></svg></div><svg id="sparkles" viewBox="-350 -350 700 700"></svg></div>
 <div id="fan"></div>
 <button id="shuffleBtn"><svg class="icon"><use href="#shuffle"/></svg>Shuffle cards</button>
+<button class="autoplay" id="autoCards" data-action="automatic shuffle"></button>
 <span id="announcement" class="sr" aria-live="polite"></span>
 </div></div></div>
 <section id="game" class="wrap section">
@@ -64,7 +65,7 @@
 <blockquote>“I had nine Followers. Nine! One away from my own religion. Then Brother Nielsen played Brigham Young, converted my best Follower, and sent another to Outer Darkness. Sister Nielsen played Fast Sunday, so I couldn’t even draw. Porter Rockwell picked off another, and then the Angry Mob showed up. I’m down to five.”</blockquote>
 <cite>— A playtester, probably</cite></div></aside>
 <section id="art" class="wrap split section">
-<figure><img id="painting" src="assets/lucifer.webp" alt="Lucifer by Igzell"><figcaption><span id="credit">Lucifer - Work in Progress</span><span><button class="circle" id="artPrev" aria-label="Previous illustration">←</button> <button class="circle" id="artNext" aria-label="Next illustration">→</button></span></figcaption></figure>
+<figure><img id="painting" src="assets/lucifer.webp" alt="Lucifer by Igzell"><figcaption><span id="credit">Lucifer - Work in Progress</span><span><button class="circle" id="artPrev" aria-label="Previous illustration">←</button> <button class="autoplay" id="autoArt" data-action="automatic artwork rotation"></button> <button class="circle" id="artNext" aria-label="Next illustration">→</button></span></figcaption></figure>
 <div><div class="eyebrow">Behind the cards</div><h2>Illustrated by Igzell</h2><p>Meet the artist bringing prophets, pioneers, and the occasional fallen angel to the table.</p><p>Igzell is an illustrator and graphic designer based in Mexico. In more than 16 years as an artist, she’s worked with DC Comics and Volkswagen, illustrated children’s books, and painted cover art for indie games. As the deck takes shape, her illustrations will replace the historical placeholders on the prototype cards.</p><p>Igzell draws and paints the illustrations by hand, without generative AI.</p><a class="read" href="https://igzell.com/" target="_blank" rel="noopener">Explore Igzell’s work ↗</a></div></section>
 <section id="creator"><div class="wrap split">
 <div class="memoir"><div class="eyebrow">Jason Cooper · Game designer</div>

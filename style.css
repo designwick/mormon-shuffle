@@ -30,11 +30,20 @@ h1,h2,h3,p,figure{margin:0}h1{font:600 clamp(64px,7vw,101px)/.95 Cinzel,serif;le
 .stage{position:relative;aspect-ratio:1.19;transform:translateY(-1%)}#rays{position:absolute;width:115%;left:-7.5%;top:49%;aspect-ratio:1;transform:translateY(-50%);pointer-events:none}
 #fan{position:absolute;inset:0}.card{display:block;transition:transform .3s;cursor:zoom-in}/* Hide the print margin without changing the artwork in the 450 × 750 PNGs. */
 .print-frame img{display:block;width:109.7561%;max-width:none;margin:-4.87805%}
-.print-frame,dialog .print-frame{display:block;margin:0;width:100%;aspect-ratio:410/710;overflow:hidden;border-radius:6.6% / 3.7%;box-shadow:0 2px 1px #8e805d,0 4px 1px #f7e7bf,0 6px 1px #61543a,0 13px 22px #22190135}
-#fan .card{width:38%;position:absolute;top:5%;left:31%;transform:translate(var(--x),var(--y)) rotate(var(--r));filter:drop-shadow(0 15px 15px #04131fb0)}
+.print-frame,dialog .print-frame{display:block;margin:0;width:100%;aspect-ratio:410/710;overflow:hidden;border-radius:6.6% / 3.7%}
+#fan .card{width:38%;position:absolute;top:5%;left:31%;transform:translate(var(--x),var(--y)) rotate(var(--r))}
 #fan .card:first-child{--x:-72%;--y:10%;--r:-17deg}#fan .card:nth-child(2){--x:72%;--y:10%;--r:17deg}#fan .card:last-child{--x:0%;--y:0%;--r:-2deg}
 #fan .card:hover,#fan .card:focus-visible{transform:translate(var(--x),calc(var(--y) - 5%)) rotate(var(--r));z-index:2}
 #shuffleBtn{position:absolute;bottom:-6%;left:50%;transform:translateX(-50%);gap:10px;padding:12px;color:var(--paper);white-space:nowrap}#shuffleBtn svg{color:var(--gold)}
+.autoplay{display:inline-grid;place-items:center;width:32px;height:32px;vertical-align:middle;border-radius:50%}
+.autoplay::before{content:"";width:4px;height:11px;border-inline:3px solid currentColor}
+.autoplay.paused::before{width:0;height:0;border:6px solid transparent;border-right:0;border-left:10px solid currentColor}
+.autoplay:hover{background:#b28c4930}
+#autoCards{position:absolute;bottom:calc(-6% + 5px);left:calc(50% + 76px);color:var(--gold)}
+#art figcaption>span:last-child{display:flex;align-items:center;flex:none;gap:3px}
+@media(max-width:1030px){#autoCards{bottom:calc(-14% + 5px)}}
+@media(max-width:800px){#autoCards{bottom:calc(-16% + 5px);left:calc(50% + 70px)}}
+@media(prefers-reduced-motion:reduce){.autoplay{display:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .section{padding:85px 0;text-align:center}.eyebrow,.caption{color:#885c21}.eyebrow:before,.eyebrow:after{content:"✦";margin:0 12px;font-size:15px}
 h2{font:600 clamp(34px,3.85vw,58px)/1.13 Cinzel,serif;letter-spacing:-.025em;margin:14px 0}.section>p{max-width:640px;margin:auto}.filters{gap:10px;justify-content:center;margin:35px 0}.filters button,.circle{border:1px solid #ad9d7e;border-radius:50px;font:600 14px Arial;padding:10px 20px}.filters [aria-pressed=true],.circle:hover{background:var(--navy);color:var(--paper);text-decoration:none}.circle{width:43px;height:43px;font:22px Georgia;padding:0;flex:none}.carousel{gap:3%;justify-content:center}#cards{display:grid;grid-auto-columns:1fr;grid-auto-flow:column;gap:5%;width:100%;max-width:min(770px,calc(var(--columns,3)*260px))}#cards .card:hover{transform:translateY(-7px)}.caption{margin-top:32px;font-size:10px}

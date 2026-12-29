@@ -15,17 +15,17 @@ function card(i,list){
  img.alt=deck[i]
  frame.append(img)
  b.append(frame)
- b.onclick=()=>{series=list;selected=list.indexOf(i);show();dialog.showModal()}
+ b.onclick=()=>{stopCards();series=list;selected=list.indexOf(i);show();dialog.showModal()}
  return b
 }
 function show(){let i=series[selected];$('dialog img').src=cardSource(i);$('dialog img').alt=deck[i]+' prototype card';$('dialog span').textContent=deck[i]}
 $('#close').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
-function deal(){ $('#fan').replaceChildren(...hand.map(i=>card(i,hand)));$('#announcement').textContent=hand.map(i=>deck[i]).join(', ') }
+function deal(announce=false){ $('#fan').replaceChildren(...hand.map(i=>card(i,hand)));if(announce)$('#announcement').textContent=hand.map(i=>deck[i]).join(', ') }
 deal()
-$('#shuffleBtn').onclick=()=>{
+function shuffle(manual=false){
  const pool=fanIds.filter(i=>!hand.includes(i))
- hand=[0,1,2].map(()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0]);deal()
+ hand=[0,1,2].map(()=>pool.splice(Math.floor(Math.random()*pool.length),1)[0]);deal(manual)
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)all('#fan button').forEach((b,i)=>b.animate([{transform:'translate(0, 8%) rotate(6deg)',opacity:.55},{}],{duration:420+i*60,easing:'ease-out'}))
 }
 const filtered=()=>groups[category]
@@ -41,14 +41,41 @@ function render(){
  $('#count').textContent=list.length+' prototype cards · Select a card to enlarge'
  all('.carousel .circle').forEach(b=>b.style.visibility=n===list.length?'hidden':'')
 }
-function move(d){if(dialog.open){selected=(selected+d+series.length)%series.length;show()}else{offset=(offset+d+filtered().length)%filtered().length;render()}}
+function move(d){stopCards();if(dialog.open){selected=(selected+d+series.length)%series.length;show()}else{offset=(offset+d+filtered().length)%filtered().length;render()}}
 all('.prev').forEach(b=>b.onclick=()=>move(-1));all('.next').forEach(b=>b.onclick=()=>move(1))
 dialog.onkeydown=e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}
-all('.filters button').forEach((b,i)=>b.onclick=()=>{category=i;offset=0;all('.filters button').forEach(el=>el.setAttribute('aria-pressed',el===b));render()})
+all('.filters button').forEach((b,i)=>b.onclick=()=>{stopCards();category=i;offset=0;all('.filters button').forEach(el=>el.setAttribute('aria-pressed',el===b));render()})
 const art=[['lucifer','Lucifer - Work in Progress'],['conference','General Conference · Study'],['stone','Seer Stone - Work in Progress']]
 let slide=0
 function illustrate(d){slide=(slide+d+3)%3;const [file,label]=art[slide];$('#painting').src='assets/'+file+'.webp';$('#painting').alt=label+' by Igzell';$('#credit').textContent=label}
-$('#artPrev').onclick=()=>illustrate(-1);$('#artNext').onclick=()=>illustrate(1)
+// Each section gets a full interval when it comes into view. Manual browsing stops it.
+const motion=matchMedia('(prefers-reduced-motion: reduce)')
+function autoCycle(target,control,delay,advance){
+ const section=$(target), button=$(control)
+ let visible=false, stopped=motion.matches, timer
+ function sync(){
+  clearInterval(timer)
+  button.setAttribute('aria-label',(stopped?'Resume ':'Pause ')+button.dataset.action)
+  button.classList.toggle('paused',stopped)
+  if(visible && !stopped && !document.hidden && !dialog.open)
+   timer=setInterval(advance,delay)
+ }
+ function stop(){stopped=true;sync()}
+ button.onclick=()=>{stopped=!stopped;sync()}
+ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(section)
+ document.addEventListener('visibilitychange',sync)
+ dialog.addEventListener('close',sync)
+ motion.addEventListener('change',()=>{if(motion.matches)stop()})
+ sync()
+ return stop
+}
+const stopCards=autoCycle('#fan','#autoCards',5000,()=>shuffle())
+const stopArt=autoCycle('#painting','#autoArt',5000,()=>illustrate(1))
+$('#fan').addEventListener('focusin',stopCards)
+$('#fan').addEventListener('pointerdown',stopCards)
+$('#shuffleBtn').onclick=()=>{stopCards();shuffle(true)}
+$('#artPrev').onclick=()=>{stopArt();illustrate(-1)}
+$('#artNext').onclick=()=>{stopArt();illustrate(1)}
 $('#menu').onclick=()=>$('#menu').setAttribute('aria-expanded',$('nav').classList.toggle('open'))
 $('nav').onclick=()=>{$('nav').classList.remove('open');$('#menu').setAttribute('aria-expanded',false)}
 function updateClock(){
@@ -89,7 +116,7 @@ $('#counterHalo svg').innerHTML=Array.from({length:43},(_,i)=>{
  return '<path transform="rotate('+angle+')" d="M-1.6 150L0 '+length+' 1.6 150Z" fill="#ffda92" opacity="'+(.18+random()*.22)+'"/>'
 }).join('')
 // The fixed anchor, diagonal angle and animated scale each have their own coordinate space.
-const points=[[-240,-207,17],[219,-220,12],[308,-46,14],[-301,84,10],[236,240,15],[-148,-241,8],[-224,241,11],[290,138,7]]
+const points=[[-177,-270,15],[194,-270,12],[327,53,13],[-321,82,10],[281,231,14],[-82,-260,8],[-287,219,11],[306,148,7]]
 const spark='M0 -1 C.09 -.21 .18 -.09 1 0 C.18 .09 .09 .21 0 1 C-.09 .21 -.18 .09 -1 0 C-.18 -.09 -.09 -.21 0 -1Z'
 function flicker(duration,delay){
  return '<path d="'+spark+'" style="animation-duration:'+duration+'s;animation-delay:-'+delay+'s"/>'
